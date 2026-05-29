@@ -1,0 +1,19 @@
+---
+- name: Configure Fedora Server
+  hosts: all
+  become: yes
+  tasks:
+    - name: Install tmux and podman
+      ansible.builtin.dnf:
+        name:
+          - tmux
+          - podman
+        state: present
+
+    - name: Run hello-world podman container
+      ansible.builtin.command: podman run --rm hello-world
+      register: podman_output
+
+    - name: Show podman output
+      ansible.builtin.debug:
+        msg: "{{ podman_output.stdout }}"
